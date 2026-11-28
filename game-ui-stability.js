@@ -13,7 +13,7 @@
 
     const title = document.createElement('h2');
     title.className = 'section-title';
-    title.textContent = 'COOL TOOLS I VIBECODED';
+    title.textContent = 'SIDE PROJECTS & EXPERIMENTS';
 
     const showcase = document.createElement('div');
     showcase.className = 'creator-showcase';
@@ -36,7 +36,7 @@
 
     const signal = document.createElement('span');
     signal.className = 'project-signal';
-    signal.textContent = 'VIBECODED';
+    signal.textContent = 'AI-ASSISTED BUILD';
 
     status.append(category, signal);
 
@@ -109,8 +109,8 @@
 
     const heroPhoto = document.querySelector('.hero-photo');
     if (heroPhoto) {
-      heroPhoto.src = 'image/profile-avatar.webp';
-      heroPhoto.alt = 'El Yazid Hammoubel';
+      // The hero portrait is declared in index.html; do not override it.
+      heroPhoto.alt = 'Portrait of El Yazid Hammoubel';
     }
 
     const email = 'hammoubelyazid@gmail.com';

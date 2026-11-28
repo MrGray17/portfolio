@@ -14,7 +14,7 @@
         'Identify a request by a key such as user ID, token or IP.',
         'Track request state for that key inside a time window.',
         'Allow or reject the request according to the configured policy.',
-        'Compare algorithms and eventually move state into a distributed store.'
+        'Compare four algorithms and use Redis with atomic Lua operations for shared state.'
       ]
     },
     maw3id: {
@@ -89,11 +89,11 @@
     mount() {
       this.modal = el('div', { className: 'project-experience-modal', attrs: { id: 'project-experience', 'aria-hidden': 'true' } });
       const backdrop = el('button', { className: 'experience-backdrop', type: 'button', attrs: { 'aria-label': 'Close project experience' } });
-      const windowBox = el('div', { className: 'experience-window' });
+      const windowBox = el('div', { className: 'experience-window', attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'experience-dialog-title' } });
       const head = el('div', { className: 'experience-window-head' });
       const titleWrap = el('div');
       this.kicker = el('small');
-      this.title = el('h2');
+      this.title = el('h2', { attrs: { id: 'experience-dialog-title' } });
       titleWrap.append(this.kicker, this.title);
       const close = el('button', { className: 'experience-close', text: '×', type: 'button', attrs: { 'aria-label': 'Close' } });
       head.append(titleWrap, close);
@@ -148,6 +148,7 @@
 
     open(key, tab = 'play') {
       if (!PROJECTS[key]) return;
+      this.previousFocus = document.activeElement;
       this.current = key;
       this.title.textContent = PROJECTS[key].title;
       this.kicker.textContent = PROJECTS[key].kicker;
@@ -155,12 +156,14 @@
       this.modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('experience-open');
       this.switchTab(tab);
+      $('.experience-close', this.modal)?.focus();
     }
 
     close() {
       this.modal.classList.remove('is-open');
       this.modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('experience-open');
+      this.previousFocus?.focus();
     }
 
     switchTab(tab) {

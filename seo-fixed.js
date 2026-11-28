@@ -6,8 +6,8 @@
   const currentUrl = isLocal
     ? `${window.location.origin}${window.location.pathname}`
     : productionUrl;
-  const title = 'El Yazid Hammoubel | Software Engineering Student | Full-Stack & Systems';
-  const description = 'Engineering student at ENSA Kénitra building backend, full-stack and systems projects with Python, C, JavaScript, TypeScript, SQL, React, Node.js and PostgreSQL.';
+  const title = 'El Yazid Hammoubel | Backend, Distributed Systems & AI Engineering';
+  const description = 'Software engineering student at ENSA Kénitra specializing in backend engineering, distributed systems and AI engineering. Building with Java, Spring Boot, TypeScript, Python and PostgreSQL.';
 
   document.title = title;
 
@@ -52,10 +52,7 @@
         '@type': 'EducationalOrganization',
         name: 'ENSA Kénitra'
       },
-      knowsAbout: [
-        'Software Engineering', 'Python', 'C', 'JavaScript', 'TypeScript', 'SQL',
-        'HTML', 'CSS', 'Node.js', 'Express', 'React', 'PostgreSQL', 'Linux', 'Networks'
-      ],
+      knowsAbout: ['Backend Engineering', 'Distributed Systems', 'AI Engineering', 'Java', 'Spring Boot', 'TypeScript', 'Python', 'PostgreSQL', 'Redis', 'Docker'],
       sameAs: ['https://github.com/MrGray17']
     });
   }
