@@ -8,22 +8,37 @@
   const themeToggle = document.getElementById('theme-toggle');
 
   const PROFILE = {
-    skills: ['Python', 'C', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS', 'Node.js', 'Express', 'React', 'PostgreSQL', 'Git / GitHub', 'Linux', 'Networks'],
+    skills: ["Java","Spring Boot","TypeScript","Python","SQL","PostgreSQL","Redis","Docker","Linux","Maven","Git / GitHub","Networks","Ollama"],
     projects: [
       {
-        name: 'Rate Limiter',
-        description: 'TypeScript + Node.js rate limiter built from first principles with fixed-window limiting, HTTP integration and tests.',
-        repo: 'https://github.com/MrGray17/rate-limiter'
+        "name": "Barista",
+        "description": "A PostgreSQL-backed job queue and workflow engine in Java 21 and Spring Boot. In development: safe worker coordination, retries and crash recovery.",
+        "repo": "https://github.com/MrGray17/barista"
       },
       {
-        name: 'Maw3id',
-        description: 'Clinic queue and appointment platform for Moroccan workflows using React + TypeScript, Express and PostgreSQL.',
-        repo: 'https://github.com/MrGray17/Maw3id'
+        "name": "Rate Limiter",
+        "description": "TypeScript HTTP rate limiting with four algorithms, Redis-backed shared state, atomic Lua transitions, integration tests and benchmarks.",
+        "repo": "https://github.com/MrGray17/rate-limiter"
       },
       {
-        name: 'OpenToken',
-        description: 'Experimental TypeScript/Bun tooling exploring token compression for AI workflows with tests and measurable evaluation.',
-        repo: 'https://github.com/MrGray17/opentoken'
+        "name": "Mirage",
+        "description": "A transactional security runtime for untrusted AI coding agents. Isolates execution, scans frozen workspace changes and commits only verified mutations.",
+        "repo": "https://github.com/MrGray17/Mirage"
+      },
+      {
+        "name": "OpenToken",
+        "description": "A token-compression engine that removes noisy tool output before it reaches AI coding agents, with conservative compression and measurable evaluation.",
+        "repo": "https://github.com/MrGray17/opentoken"
+      },
+      {
+        "name": "AI Coding Agent Platform",
+        "description": "An early-stage learning project exploring Python agent execution, local LLMs and reliable tool integration. Public source is not yet available.",
+        "repo": "https://github.com/MrGray17/AI-coding-agent-platform"
+      },
+      {
+        "name": "Maw3id",
+        "description": "A clinic queue and appointment platform for Moroccan workflows, bringing appointments, walk-ins, live queues and nearby doctor discovery together.",
+        "repo": "https://github.com/MrGray17/Maw3id"
       }
     ]
   };
@@ -68,7 +83,7 @@
 
   function welcome() {
     print('El Yazid Hammoubel — Software Engineering Student', 'success');
-    print('Full-Stack • Backend • Systems');
+    print('Backend • Distributed Systems • AI Engineering');
     print('Type "help" to explore.');
     separator();
   }
@@ -89,7 +104,7 @@
 
   function showAbout() {
     print('ABOUT', 'success');
-    print('I am an engineering student at ENSA Kénitra who learns by building. I care about what sits underneath abstractions: APIs, databases, networks, runtimes and the trade-offs that make software hold up in the real world.');
+    print('I am an engineering student at ENSA Kénitra specializing in backend engineering, distributed systems and AI engineering. I learn by building dependable APIs, exploring concurrency and failure recovery, and making AI-powered systems safer and more useful.');
   }
 
   function showExperience() {
@@ -98,21 +113,21 @@
     print('Worked on automation around a Maroc Telecom Jira workflow, including an AI-assisted component using Llama 3 and PostgreSQL-backed data handling.');
     print('');
     print('2026 — Independent Engineering Projects');
-    print('Building Rate Limiter, Maw3id and OpenToken to turn systems/software theory into defendable engineering output.');
+    print('Building Barista, Mirage, Rate Limiter and AI tooling to explore backend reliability, distributed coordination and safe agent execution.');
   }
 
   function showEducation() {
     print('EDUCATION', 'success');
-    print('ENSA Kénitra — Cycle Ingénieur, Réseaux & Télécommunications');
+    print('ENSA Kénitra — Cycle Ingénieur, Génie Informatique');
     print('2025 — Present · Kenitra, Morocco');
-    print('Coursework spans networks, telecommunications, databases, algorithms, systems and software engineering.');
+    print('Coursework spans software development, databases, algorithms, operating systems and software engineering.');
   }
 
   function showSkills() {
     print('TECHNICAL STACK', 'success');
     print(PROFILE.skills.join(' · '));
     print('');
-    print('Engineering focus: Backend Systems · Distributed Systems · System Design · AI Systems');
+    print('Engineering focus: Backend Engineering · Distributed Systems · AI Engineering');
   }
 
   function showProjects() {

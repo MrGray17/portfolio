@@ -49,7 +49,7 @@ test('main navigation targets exist and internal pages resolve', async ({ page, 
   expect(terminal.ok()).toBeTruthy();
   const favicon = await request.get('/favicon.svg');
   expect(favicon.ok()).toBeTruthy();
-  const photo = await request.get('/image/img3.jpg');
+  const photo = await request.get('/image/portrait-2026.webp');
   expect(photo.ok()).toBeTruthy();
 });
 

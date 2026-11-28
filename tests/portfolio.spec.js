@@ -36,6 +36,9 @@ test('main portfolio content, metadata and visual contract are launch-safe', asy
 
   await expect(page.locator('.hero-name')).toContainText('El Yazid Hammoubel');
   await expect(page.locator('.hero-description')).toContainText('engineering student at ENSA Kénitra');
+  await expect(page.locator('.hero-description')).toContainText('distributed systems and AI engineering');
+  await expect(page.locator('.hero-photo')).toHaveAttribute('src', 'image/portrait-2026.webp');
+  await expect.poll(() => page.locator('.hero-photo').evaluate(img => img.complete && img.naturalWidth > 0)).toBeTruthy();
 
   await expect(page.locator('body')).not.toContainText('Neuro-Mesh');
   await expect(page.locator('body')).not.toContainText('AEGIS');
@@ -55,6 +58,9 @@ test('main portfolio content, metadata and visual contract are launch-safe', asy
   await expect(page.locator('#skills')).toContainText('SQL');
   await expect(page.locator('#skills')).toContainText('PostgreSQL');
   await expect(page.locator('#skills')).toContainText('Networks');
+  await expect(page.locator('#skills')).toContainText('Java');
+  await expect(page.locator('#skills')).toContainText('Spring Boot');
+  await expect(page.locator('#skills')).toContainText('AI Engineering');
 
   const projectTitles = page.locator('.experience-project-card .project-title-button');
   await expect(projectTitles).toHaveCount(3);
@@ -64,6 +70,8 @@ test('main portfolio content, metadata and visual contract are launch-safe', asy
   await expect(page.locator('[data-project-card="rate-limiter"]')).toContainText('Rate Limiter');
   await expect(page.locator('[data-project-card="maw3id"]')).toContainText('Maw3id');
   await expect(page.locator('[data-project-card="opentoken"]')).toContainText('OpenToken');
+  await expect(page.locator('#projects [data-project-card]')).toHaveCount(6);
+  for (const key of ['barista', 'mirage', 'ai-coding-agent']) await expect(page.locator('[data-project-card="' + key + '"]')).toBeVisible();
 
   expect(await page.locator('.map-pirate-overlay, .map-profile-overlay').count()).toBe(0);
 
@@ -228,4 +236,21 @@ test('terminal and raw public source contain only launch-safe profile data', asy
   expect(robotsText).not.toContain('Disallow: /original.html');
 
   await expectCleanRuntime(state);
+});
+
+
+test('project layout retains readable cards at phone, tablet and desktop widths', async ({ page }) => {
+  await loadMain(page);
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cards = await page.locator('#projects [data-project-card]').evaluateAll(nodes => nodes.map(node => {
+      const rect = node.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, client: node.clientWidth, scroll: node.scrollWidth };
+    }));
+    for (const card of cards) {
+      expect(card.left).toBeGreaterThanOrEqual(-1);
+      expect(card.right).toBeLessThanOrEqual(width + 1);
+      expect(card.scroll).toBeLessThanOrEqual(card.client + 2);
+    }
+  }
 });
