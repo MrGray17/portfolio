@@ -16,30 +16,6 @@
         'Allow or reject the request according to the configured policy.',
         'Compare four algorithms and use Redis with atomic Lua operations for shared state.'
       ]
-    },
-    maw3id: {
-      title: 'Maw3id',
-      kicker: 'FULL-STACK PRODUCT / CLINIC FLOW',
-      repo: 'https://github.com/MrGray17/Maw3id',
-      overview: 'Maw3id turns a messy clinic day into one visible operational queue: appointments, walk-ins, late arrivals, no-shows and nearby alternatives all need to coexist without reception juggling everything mentally.',
-      architecture: [
-        'React + TypeScript frontend for patient and clinic workflows.',
-        'Express API for queue, appointment and clinic operations.',
-        'PostgreSQL for durable relational state.',
-        'Map-based discovery for nearby doctors and lower-wait alternatives.'
-      ]
-    },
-    opentoken: {
-      title: 'OpenToken',
-      kicker: 'AI TOOLING / CONTEXT EFFICIENCY',
-      repo: 'https://github.com/MrGray17/opentoken',
-      overview: 'OpenToken explores how much repeated context can be compressed without destroying information an AI workflow still needs. The useful result is not a flashy percentage; it is measurable savings with preserved meaning.',
-      architecture: [
-        'Accept repeated structured context such as schemas, logs and JSON.',
-        'Detect repetition or compressible structure.',
-        'Reduce representation cost while preserving useful information.',
-        'Use tests and benchmarks to measure savings, integrity and latency.'
-      ]
     }
   };
 
@@ -112,10 +88,11 @@
 
       this.progressBadge = el('button', { className: 'experience-progress-badge', type: 'button' });
       document.body.append(this.progressBadge);
+      this.progressBadge.addEventListener('click', () => this.open('rate-limiter', 'play'));
 
       this.toast = el('div', { className: 'experience-achievement' }, [
         el('strong', { text: 'RECRUITER% SPEEDRUN COMPLETE' }),
-        el('span', { text: 'You solved all three systems.' })
+        el('span', { text: 'You completed Packet Panic.' })
       ]);
       document.body.append(this.toast);
 
@@ -234,8 +211,6 @@
 
     renderGame(key) {
       if (key === 'rate-limiter') this.packetPanic();
-      else if (key === 'maw3id') this.queueChaos();
-      else this.contextCrunch();
     }
 
     packetPanic() {
@@ -292,145 +267,6 @@
       render();
     }
 
-    queueChaos() {
-      let queue = [
-        { name: 'Amina', type: 'Appointment', wait: 8, urgency: 3 },
-        { name: 'Youssef', type: 'Walk-in', wait: 28, urgency: 5 },
-        { name: 'Salma', type: 'Appointment', wait: 20, urgency: 4 },
-        { name: 'Hassan', type: 'Walk-in', wait: 42, urgency: 7 }
-      ];
-      let round = 0;
-      let score = 0;
-      let seen = 0;
-      let redirected = 0;
-      let totalWait = 0;
-
-      const render = () => {
-        this.stage.replaceChildren();
-        if (!queue.length || round >= 4) return finish();
-        const nearbyWait = 12 + round * 2;
-        const shell = this.gameShell('QUEUE CHAOS', 'Keep the clinic moving.', `Nearby doctor wait: ${nearbyWait} minutes. Call the best next patient, or redirect someone only when the nearby option is genuinely faster.`, [
-          ['SCORE', score], ['SEEN', seen], ['REDIRECTED', redirected]
-        ]);
-        const list = el('div', { className: 'queue-list' });
-        queue.forEach((patient, index) => {
-          const actions = el('div', { className: 'game-actions' });
-          const call = el('button', { text: 'CALL', type: 'button' });
-          const redirect = el('button', { className: 'danger', text: 'REDIRECT', type: 'button' });
-          call.addEventListener('click', () => choose(index, false));
-          redirect.addEventListener('click', () => choose(index, true));
-          actions.append(call, redirect);
-          list.append(el('div', { className: 'game-card patient-card' }, [
-            el('div', {}, [el('strong', { text: patient.name }), el('p', { text: `${patient.type} · waited ${patient.wait}m` })]),
-            actions
-          ]));
-        });
-        shell.append(list);
-        this.stage.append(shell);
-      };
-
-      const choose = (index, redirecting) => {
-        const patient = queue[index];
-        if (!patient) return;
-        const nearbyWait = 12 + round * 2;
-        if (redirecting) {
-          const useful = patient.wait >= 30 && nearbyWait + 8 < patient.wait;
-          score += useful ? 30 : -15;
-          redirected += 1;
-        } else {
-          const highestUrgency = Math.max(...queue.map((item) => item.urgency));
-          score += patient.urgency === highestUrgency ? 30 : -10;
-          seen += 1;
-          totalWait += patient.wait;
-        }
-        queue.splice(index, 1);
-        round += 1;
-        queue = queue.map((item) => ({ ...item, wait: item.wait + 10 }));
-        render();
-      };
-
-      const finish = () => {
-        const average = seen ? Math.round(totalWait / seen) : 0;
-        const won = score >= 60;
-        if (won) this.markWin('maw3id');
-        this.renderResult('maw3id', won, won ? 'CLINIC FLOWING' : 'WAITING ROOM CHAOS', won ? 'Your decisions kept the queue moving intelligently.' : 'Your queue policy created unnecessary waiting.', [
-          ['Score', score], ['Seen', seen], ['Avg wait', `${average}m`], ['Redirected', redirected]
-        ]);
-      };
-
-      render();
-    }
-
-    contextCrunch() {
-      const chunks = [
-        { name: 'Tool schema', tokens: 300, redundancy: 0.85 },
-        { name: 'User request', tokens: 120, redundancy: 0.10 },
-        { name: 'Repeated logs', tokens: 280, redundancy: 0.90 },
-        { name: 'JSON payload', tokens: 260, redundancy: 0.65 },
-        { name: 'System rules', tokens: 190, redundancy: 0.15 }
-      ];
-      const capacity = 760;
-      let round = 0;
-      let used = 0;
-      let integrity = 100;
-      let saved = 0;
-      let score = 0;
-
-      const render = () => {
-        this.stage.replaceChildren();
-        if (round >= chunks.length) return finish();
-        const chunk = chunks[round];
-        const shell = this.gameShell('CONTEXT CRUNCH', 'Fit the context. Keep the meaning.', `Capacity: ${capacity} tokens. High-redundancy chunks tolerate stronger compression than unique instructions.`, [
-          ['CONTEXT', `${used}/${capacity}`], ['INTEGRITY', `${integrity}%`], ['SAVED', saved]
-        ]);
-        const actions = el('div', { className: 'game-actions' });
-        ['KEEP', 'SAFE', 'HARD'].forEach((mode) => {
-          const button = el('button', { className: mode === 'HARD' ? 'danger' : '', text: mode, type: 'button' });
-          button.addEventListener('click', () => choose(mode.toLowerCase()));
-          actions.append(button);
-        });
-        shell.append(el('div', { className: 'game-card token-card' }, [
-          el('small', { text: `CHUNK ${round + 1}/${chunks.length}` }),
-          el('h4', { text: chunk.name }),
-          el('strong', { text: `${chunk.tokens} TOKENS` }),
-          el('p', { text: `Structural redundancy: ${Math.round(chunk.redundancy * 100)}%` }),
-          actions
-        ]));
-        this.stage.append(shell);
-      };
-
-      const choose = (mode) => {
-        const chunk = chunks[round];
-        let finalTokens = chunk.tokens;
-        let loss = 0;
-        if (mode === 'safe') finalTokens = Math.round(chunk.tokens * (1 - (0.1 + chunk.redundancy * 0.3)));
-        if (mode === 'hard') {
-          const reduction = Math.min(0.8, Math.max(0, 0.35 + chunk.redundancy * 0.45));
-          finalTokens = Math.round(chunk.tokens * (1 - reduction));
-          if (chunk.redundancy < 0.5) loss = Math.ceil((0.5 - chunk.redundancy) * 20);
-        }
-        if (mode === 'keep' && chunk.redundancy > 0.7) score -= 8;
-        else if (mode === 'hard' && loss === 0) score += 30;
-        else if (mode === 'safe') score += 20;
-        else score += 10;
-        integrity = Math.max(0, integrity - loss);
-        used += finalTokens;
-        saved += chunk.tokens - finalTokens;
-        round += 1;
-        render();
-      };
-
-      const finish = () => {
-        const won = used <= capacity && integrity >= 90;
-        if (won) this.markWin('opentoken');
-        this.renderResult('opentoken', won, won ? 'CONTEXT SAVED' : 'CONTEXT FAILED', won ? 'Dense enough, and the important information survived.' : used > capacity ? 'The context window overflowed.' : 'Too much information was destroyed.', [
-          ['Tokens', used], ['Saved', saved], ['Integrity', `${integrity}%`], ['Score', score]
-        ]);
-      };
-
-      render();
-    }
-
     renderResult(key, won, sticker, heading, values) {
       this.stage.replaceChildren();
       const wrap = el('div', { className: `game-result ${won ? 'is-win' : 'is-loss'}` });
@@ -449,7 +285,8 @@
 
     loadProgress() {
       try {
-        return JSON.parse(localStorage.getItem('yazidPortfolioWins')) || {};
+        const saved = JSON.parse(localStorage.getItem('yazidPortfolioWins')) || {};
+        return saved['rate-limiter'] === true ? { 'rate-limiter': true } : {};
       } catch {
         return {};
       }
@@ -467,7 +304,7 @@
 
     renderProgress() {
       const solved = Object.keys(PROJECTS).filter((project) => this.progress[project]).length;
-      this.progressBadge.textContent = `${solved}/3 SYSTEMS SOLVED`;
+      this.progressBadge.textContent = `${solved}/${Object.keys(PROJECTS).length} SYSTEM SOLVED`;
     }
   }
 

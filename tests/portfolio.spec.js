@@ -63,14 +63,14 @@ test('main portfolio content, metadata and visual contract are launch-safe', asy
   await expect(page.locator('#skills')).toContainText('AI Engineering');
 
   const projectTitles = page.locator('.experience-project-card .project-title-button');
-  await expect(projectTitles).toHaveCount(3);
+  await expect(projectTitles).toHaveCount(1);
   const backgrounds = await projectTitles.evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).backgroundColor));
   expect(backgrounds.every((value) => value === 'rgb(255, 217, 61)')).toBeTruthy();
 
   await expect(page.locator('[data-project-card="rate-limiter"]')).toContainText('Rate Limiter');
-  await expect(page.locator('[data-project-card="maw3id"]')).toContainText('Maw3id');
-  await expect(page.locator('[data-project-card="opentoken"]')).toContainText('OpenToken');
-  await expect(page.locator('#projects [data-project-card]')).toHaveCount(6);
+  await expect(page.locator('#projects [data-project-card]')).toHaveCount(4);
+  await expect(page.locator('[data-project-card="maw3id"], [data-project-card="opentoken"], #cool-tools')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('Launchpad');
   for (const key of ['barista', 'mirage', 'ai-coding-agent']) await expect(page.locator('[data-project-card="' + key + '"]')).toBeVisible();
 
   expect(await page.locator('.map-pirate-overlay, .map-profile-overlay').count()).toBe(0);
@@ -90,7 +90,7 @@ test('main portfolio content, metadata and visual contract are launch-safe', asy
   await expectCleanRuntime(state);
 });
 
-test('all three project games can be completed and persist progress', async ({ page }) => {
+test('Rate Limiter game can be completed and persists progress', async ({ page }) => {
   const state = diagnostics(page);
   await loadMain(page);
   await page.evaluate(() => localStorage.removeItem('yazidPortfolioWins'));
@@ -104,28 +104,10 @@ test('all three project games can be completed and persist progress', async ({ p
     await page.getByRole('button', { name: action, exact: true }).click();
   }
   await expect(page.locator('#experience-stage')).toContainText('SERVER SURVIVED');
-  await expect(page.locator('#experience-progress')).toHaveText('1/3 SYSTEMS SOLVED');
+  await expect(page.locator('#experience-progress')).toHaveText('1/1 SYSTEM SOLVED');
   await page.keyboard.press('Escape');
-
-  await page.getByRole('button', { name: 'PLAY QUEUE CHAOS' }).click();
-  for (const patient of ['Hassan', 'Youssef', 'Salma', 'Amina']) {
-    const card = page.locator('.patient-card', { hasText: patient });
-    await expect(card).toBeVisible();
-    await card.getByRole('button', { name: 'CALL', exact: true }).click();
-  }
-  await expect(page.locator('#experience-stage')).toContainText('CLINIC FLOWING');
-  await expect(page.locator('#experience-progress')).toHaveText('2/3 SYSTEMS SOLVED');
-  await page.keyboard.press('Escape');
-
-  await page.getByRole('button', { name: 'PLAY CONTEXT CRUNCH' }).click();
-  for (const action of ['HARD', 'KEEP', 'HARD', 'HARD', 'KEEP']) {
-    await page.getByRole('button', { name: action, exact: true }).click();
-  }
-  await expect(page.locator('#experience-stage')).toContainText('CONTEXT SAVED');
-  await expect(page.locator('#experience-progress')).toHaveText('3/3 SYSTEMS SOLVED');
-
   const progress = await page.evaluate(() => JSON.parse(localStorage.getItem('yazidPortfolioWins')));
-  expect(progress).toEqual({ 'rate-limiter': true, maw3id: true, opentoken: true });
+  expect(progress).toEqual({ 'rate-limiter': true });
 
   await expectCleanRuntime(state);
 });
@@ -184,8 +166,8 @@ test('terminal and raw public source contain only launch-safe profile data', asy
   await command.fill('projects');
   await command.press('Enter');
   await expect(page.locator('#output')).toContainText('Rate Limiter');
-  await expect(page.locator('#output')).toContainText('Maw3id');
-  await expect(page.locator('#output')).toContainText('OpenToken');
+  for (const name of ['Barista', 'Mirage', 'AI Coding Agent Platform']) await expect(page.locator('#output')).toContainText(name);
+  for (const name of ['Maw3id', 'OpenToken', 'Launchpad']) await expect(page.locator('#output')).not.toContainText(name);
   await expect(page.locator('#output')).not.toContainText('Neuro-Mesh');
   await expect(page.locator('#output')).not.toContainText('AEGIS');
 

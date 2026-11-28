@@ -343,3 +343,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-photo.tilted { transform: none; }
 }
+
+/* Four selected projects: a balanced 2 × 2 grid, with the original mobile stacking. */
+@media (min-width: 769px) { #projects .experience-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

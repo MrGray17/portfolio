@@ -16,29 +16,19 @@
         "repo": "https://github.com/MrGray17/barista"
       },
       {
-        "name": "Rate Limiter",
-        "description": "TypeScript HTTP rate limiting with four algorithms, Redis-backed shared state, atomic Lua transitions, integration tests and benchmarks.",
-        "repo": "https://github.com/MrGray17/rate-limiter"
-      },
-      {
         "name": "Mirage",
         "description": "A transactional security runtime for untrusted AI coding agents. Isolates execution, scans frozen workspace changes and commits only verified mutations.",
         "repo": "https://github.com/MrGray17/Mirage"
       },
       {
-        "name": "OpenToken",
-        "description": "A token-compression engine that removes noisy tool output before it reaches AI coding agents, with conservative compression and measurable evaluation.",
-        "repo": "https://github.com/MrGray17/opentoken"
+        "name": "Rate Limiter",
+        "description": "TypeScript HTTP rate limiting with four algorithms, Redis-backed shared state, atomic Lua transitions, integration tests and benchmarks.",
+        "repo": "https://github.com/MrGray17/rate-limiter"
       },
       {
         "name": "AI Coding Agent Platform",
         "description": "An early-stage learning project exploring Python agent execution, local LLMs and reliable tool integration. Public source is not yet available.",
         "repo": "https://github.com/MrGray17/AI-coding-agent-platform"
-      },
-      {
-        "name": "Maw3id",
-        "description": "A clinic queue and appointment platform for Moroccan workflows, bringing appointments, walk-ins, live queues and nearby doctor discovery together.",
-        "repo": "https://github.com/MrGray17/Maw3id"
       }
     ]
   };
